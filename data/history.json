@@ -1,0 +1,25 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000250648",
+    "seededBy": "Arguan Bakikair (250648)",
+    "input": {
+      "basePrice": 5000,
+      "quantity": 2,
+      "buyerType": "student",
+      "daysBefore": 35
+    },
+    "result": {
+      "pricePerTicket": 3570,
+      "discountedTicketPrice": 3400,
+      "discountsApplied": [
+        "student (-20%)",
+        "early_bird (-15%)"
+      ],
+      "discountPercent": 32,
+      "serviceFee": 340,
+      "total": 7140,
+      "category": "super-saver"
+    },
+    "createdAt": "2026-09-01T09:00:00.000Z"
+  }
+]
