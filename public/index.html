@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StagePass · Event Ticket Calculator (Variant 5)</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="serial-tag">PASS #V05-250648</span>
+        <h1>StagePass Box Office</h1>
+      </div>
+      <nav class="top-nav">
+        <a href="/" class="active">Calculator</a>
+        <a href="/about">About</a>
+        <a href="/api/history">History JSON</a>
+      </nav>
+    </header>
+
+    <main class="ticket-card">
+      <div class="ticket-header">
+        <h2>Event Ticket Price Calculator</h2>
+        <p>Calculate single or group ticket pricing with student, senior, and early-bird discounts.</p>
+      </div>
+
+      <form action="/calculate" method="POST" class="ticket-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="basePrice">Base Ticket Price (KZT)</label>
+            <input
+              id="basePrice"
+              name="basePrice"
+              type="number"
+              min="1"
+              max="1000000"
+              step="0.01"
+              placeholder="e.g. 10000"
+              required
+            >
+            <span class="hint">1 – 1,000,000 KZT</span>
+          </div>
+
+          <div class="field">
+            <label for="quantity">Ticket Quantity</label>
+            <input
+              id="quantity"
+              name="quantity"
+              type="number"
+              min="1"
+              max="500"
+              step="1"
+              placeholder="e.g. 2"
+              required
+            >
+            <span class="hint">1 – 500 tickets (10+ gets extra -10%)</span>
+          </div>
+
+          <div class="field">
+            <label for="buyerType">Buyer Category</label>
+            <select id="buyerType" name="buyerType" required>
+              <option value="regular">Regular (0% discount)</option>
+              <option value="student">Student (-20% discount)</option>
+              <option value="senior">Senior (-30% discount)</option>
+            </select>
+            <span class="hint">Select tariff tier</span>
+          </div>
+
+          <div class="field">
+            <label for="daysBefore">Days Before Event</label>
+            <input
+              id="daysBefore"
+              name="daysBefore"
+              type="number"
+              min="0"
+              max="365"
+              step="1"
+              placeholder="e.g. 30"
+              required
+            >
+            <span class="hint">0 – 365 days (30+ days gets Early Bird -15%)</span>
+          </div>
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-stub">
+          <div class="rules-note">
+            <strong>Tariff Rules:</strong> Discounts stack sequentially · +5% box-office service fee applied.
+          </div>
+          <button type="submit" class="btn-primary">Issue Quote →</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="site-footer">
+      <span>Arguan Bakikair · Student ID: 250648</span>
+      <span>WT2 Back End · Variant 5: Event Ticketing</span>
+    </footer>
+  </div>
+</body>
+</html>
