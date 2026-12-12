@@ -21,5 +21,26 @@
       "category": "super-saver"
     },
     "createdAt": "2026-09-01T09:00:00.000Z"
+  },
+  {
+    "id": "dd3a4cc6-06f6-487e-9953-b47185e25edc",
+    "input": {
+      "basePrice": 5000,
+      "quantity": 2,
+      "buyerType": "student",
+      "daysBefore": 10
+    },
+    "result": {
+      "pricePerTicket": 4200,
+      "discountedTicketPrice": 4000,
+      "discountsApplied": [
+        "student (-20%)"
+      ],
+      "discountPercent": 20,
+      "serviceFee": 400,
+      "total": 8400,
+      "category": "saver"
+    },
+    "createdAt": "2026-12-12T07:58:45.218Z"
   }
 ]
