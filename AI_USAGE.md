@@ -11,4 +11,4 @@
 ## What I Verified and Changed Myself
 - Typed, tested, and debugged the modules in VS Code, including diagnosing and fixing variable naming errors caught by `npm test` (`tests/calculator.test.js`).
 - Reviewed and iterated on the frontend design, selecting a clean minimalist layout and verifying that all client-side form constraints (`min`, `max`, `step`, `required`) match `lib/validate.js`.
-- Manually tested all HTTP routes, status codes (`200`, `204`, `400`, `404`, `405`, `413`), JSON/CSV responses, and personal footer/seed elements locally in the browser and Postman.
+- Manually tested all HTTP routes, status codes (`200`, `204`, `400`, `404`, `405`, `413`), JSON/CSV responses, and personal footer/seed elements locally in the browser and Postman
