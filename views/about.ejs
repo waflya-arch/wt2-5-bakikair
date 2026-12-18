@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<main class="ticket-card">
+  <div class="ticket-header">
+    <h2>About StagePass</h2>
+    <p>Web Technologies 2 (Back End) · Assignment 2 — Express 5 MVC Architecture</p>
+  </div>
+  <div class="ticket-body">
+    <dl class="detail-list">
+      <div>
+        <dt>Student</dt>
+        <dd>Arguan Bakikair</dd>
+      </div>
+      <div>
+        <dt>Student ID</dt>
+        <dd>250648</dd>
+      </div>
+      <div>
+        <dt>Variant</dt>
+        <dd>Variant 5 — Event Ticketing</dd>
+      </div>
+      <div>
+        <dt>Main Resource</dt>
+        <dd>Event (title, category, startsAt, city, venue, price, capacity)</dd>
+      </div>
+      <div>
+        <dt>Architecture</dt>
+        <dd>Express 5 + EJS · Routes → Middlewares → Controllers → Services → Repository (JSON)</dd>
+      </div>
+      <div>
+        <dt>Business Rule</dt>
+        <dd>Venue double-booking protection: two events cannot share the same city, venue, and start timestamp (returns HTTP 409 Conflict).</dd>
+      </div>
+    </dl>
+
+    <div class="action-row">
+      <a href="/events" class="btn-primary">View Events</a>
+      <a href="/calculator" class="btn-secondary">Open Calculator</a>
+      <a href="/" class="btn-secondary">Back Home</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

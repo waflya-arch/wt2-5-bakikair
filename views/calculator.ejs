@@ -1,0 +1,190 @@
+<%- include('partials/header') %>
+
+<main>
+  <section class="ticket-card">
+    <div class="ticket-header">
+      <h2>Ticket Price Calculator</h2>
+      <p>
+        Calculate sequential discounts (student -20%, senior -30%, early bird -15% at 30+ days,
+        group 10+ -10%) plus the 5% box-office service fee.
+      </p>
+    </div>
+
+    <% if (Object.keys(errors).length > 0) { %>
+      <div class="error-banner" role="alert">
+        <strong>Validation failed (<%= Object.keys(errors).length %> error<%= Object.keys(errors).length === 1 ? '' : 's' %>):</strong>
+        <ul>
+          <% Object.values(errors).forEach((msg) => { %>
+            <li><%= msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form action="/calculator" method="GET" class="ticket-form">
+      <div class="form-grid">
+        <div class="field">
+          <label for="basePrice">Base Ticket Price (KZT)</label>
+          <input
+            id="basePrice"
+            name="basePrice"
+            type="number"
+            min="1"
+            max="1000000"
+            step="0.01"
+            required
+            placeholder="e.g. 12000"
+            value="<%= values.basePrice !== undefined ? values.basePrice : '' %>"
+          >
+          <% if (errors.basePrice) { %>
+            <span class="field-error"><%= errors.basePrice %></span>
+          <% } else { %>
+            <span class="hint">1 – 1,000,000 KZT</span>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="quantity">Ticket Quantity</label>
+          <input
+            id="quantity"
+            name="quantity"
+            type="number"
+            min="1"
+            max="500"
+            step="1"
+            required
+            value="<%= values.quantity !== undefined ? values.quantity : '1' %>"
+          >
+          <% if (errors.quantity) { %>
+            <span class="field-error"><%= errors.quantity %></span>
+          <% } else { %>
+            <span class="hint">1 – 500 tickets (10+ gets -10%)</span>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="buyerType">Buyer Category</label>
+          <select id="buyerType" name="buyerType" required>
+            <option value="regular" <%= (values.buyerType || 'regular') === 'regular' ? 'selected' : '' %>>Regular (0% discount)</option>
+            <option value="student" <%= values.buyerType === 'student' ? 'selected' : '' %>>Student (-20% discount)</option>
+            <option value="senior" <%= values.buyerType === 'senior' ? 'selected' : '' %>>Senior (-30% discount)</option>
+          </select>
+          <% if (errors.buyerType) { %>
+            <span class="field-error"><%= errors.buyerType %></span>
+          <% } else { %>
+            <span class="hint">Select tariff tier</span>
+          <% } %>
+        </div>
+
+        <div class="field">
+          <label for="daysBefore">Days Before Event</label>
+          <input
+            id="daysBefore"
+            name="daysBefore"
+            type="number"
+            min="0"
+            max="365"
+            step="1"
+            required
+            value="<%= values.daysBefore !== undefined ? values.daysBefore : '0' %>"
+          >
+          <% if (errors.daysBefore) { %>
+            <span class="field-error"><%= errors.daysBefore %></span>
+          <% } else { %>
+            <span class="hint">0 – 365 days (30+ gets -15%)</span>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="ticket-divider"></div>
+
+      <div class="ticket-stub">
+        <a href="/calculator" class="btn-secondary">Reset</a>
+        <button type="submit" class="btn-primary">Calculate Fare →</button>
+      </div>
+    </form>
+  </section>
+
+  <% if (result) { %>
+    <section class="ticket-card">
+      <div class="ticket-header">
+        <span class="badge badge-<%= result.category %>"><%= result.category %></span>
+        <h2 class="detail-title">Calculated Quote</h2>
+        <p>
+          Discounts applied:
+          <%= result.discountsApplied.length > 0 ? result.discountsApplied.join(', ') : 'None' %>
+          (<%= result.discountPercent %>% off)
+        </p>
+      </div>
+      <div class="ticket-body">
+        <div class="result-grid">
+          <div class="stat-box">
+            <span class="stat-label">Price per Ticket (incl. 5% fee)</span>
+            <span class="stat-value"><%= formatCurrency(result.pricePerTicket) %></span>
+          </div>
+          <div class="stat-box highlight">
+            <span class="stat-label">Total Payable</span>
+            <span class="stat-value"><%= formatCurrency(result.total) %></span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Discounted Base Ticket</span>
+            <span class="stat-value"><%= formatCurrency(result.discountedTicketPrice) %></span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">5% Service Fee</span>
+            <span class="stat-value"><%= formatCurrency(result.serviceFee) %></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  <% } %>
+
+  <section class="ticket-card">
+    <div class="ticket-header header-with-action">
+      <div>
+        <h2>Recent Calculations</h2>
+        <p>Last <%= recentHistory.length %> saved quotes from data/history.json.</p>
+      </div>
+      <div class="stub-group">
+        <a href="/api/history" class="btn-secondary">JSON</a>
+        <a href="/api/history.csv" class="btn-secondary">CSV</a>
+      </div>
+    </div>
+    <div class="ticket-body">
+      <% if (recentHistory.length === 0) { %>
+        <p class="empty-state">No calculations saved yet.</p>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Base</th>
+                <th>Qty</th>
+                <th>Buyer</th>
+                <th>Days</th>
+                <th>Total</th>
+                <th>Tier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% recentHistory.forEach((entry) => { %>
+                <tr>
+                  <td><%= formatDate(entry.createdAt) %></td>
+                  <td><%= entry.input.basePrice %> KZT</td>
+                  <td><%= entry.input.quantity %></td>
+                  <td><%= entry.input.buyerType %></td>
+                  <td><%= entry.input.daysBefore %></td>
+                  <td><strong><%= entry.result.total %> KZT</strong></td>
+                  <td><span class="badge badge-<%= entry.result.category %>"><%= entry.result.category %></span></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

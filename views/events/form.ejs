@@ -1,0 +1,170 @@
+<%- include('../partials/header') %>
+
+<main class="ticket-card">
+  <div class="ticket-header">
+    <h2><%= mode === 'edit' ? 'Edit Event' : 'Create New Event' %></h2>
+    <p>
+      <%= mode === 'edit'
+        ? 'Update the event details below. Changes are validated on both client and server.'
+        : 'Add a new upcoming event to the StagePass catalog.' %>
+    </p>
+  </div>
+
+  <% if (formError || Object.keys(errors).length > 0) { %>
+    <div class="error-banner" role="alert">
+      <strong><%= formError || 'Validation failed:' %></strong>
+      <% if (Object.keys(errors).length > 0) { %>
+        <ul>
+          <% Object.values(errors).forEach((msg) => { %>
+            <li><%= msg %></li>
+          <% }) %>
+        </ul>
+      <% } %>
+    </div>
+  <% } %>
+
+  <form action="<%= action %>" method="POST" class="ticket-form">
+    <div class="form-grid">
+      <div class="field field-full">
+        <label for="title">Event Title</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          required
+          minlength="2"
+          maxlength="120"
+          placeholder="e.g. Astana Jazz Night"
+          value="<%= values.title !== undefined ? values.title : '' %>"
+        >
+        <% if (errors.title) { %>
+          <span class="field-error"><%= errors.title %></span>
+        <% } else { %>
+          <span class="hint">2 – 120 characters</span>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="" disabled <%= !values.category ? 'selected' : '' %>>Select category...</option>
+          <% categories.forEach((cat) => { %>
+            <option value="<%= cat %>" <%= values.category === cat ? 'selected' : '' %>>
+              <%= cat.charAt(0).toUpperCase() + cat.slice(1) %>
+            </option>
+          <% }) %>
+        </select>
+        <% if (errors.category) { %>
+          <span class="field-error"><%= errors.category %></span>
+        <% } else { %>
+          <span class="hint">Required event type</span>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="startsAt">Start Date &amp; Time</label>
+        <input
+          id="startsAt"
+          name="startsAt"
+          type="datetime-local"
+          required
+          value="<%= formatDateTimeLocal(values.startsAt) %>"
+        >
+        <% if (errors.startsAt) { %>
+          <span class="field-error"><%= errors.startsAt %></span>
+        <% } else { %>
+          <span class="hint">Must be in the future</span>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="city">City</label>
+        <input
+          id="city"
+          name="city"
+          type="text"
+          required
+          minlength="2"
+          maxlength="80"
+          placeholder="e.g. Astana"
+          value="<%= values.city !== undefined ? values.city : '' %>"
+        >
+        <% if (errors.city) { %>
+          <span class="field-error"><%= errors.city %></span>
+        <% } else { %>
+          <span class="hint">2 – 80 characters</span>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="venue">Venue</label>
+        <input
+          id="venue"
+          name="venue"
+          type="text"
+          required
+          minlength="2"
+          maxlength="120"
+          placeholder="e.g. Astana Arena"
+          value="<%= values.venue !== undefined ? values.venue : '' %>"
+        >
+        <% if (errors.venue) { %>
+          <span class="field-error"><%= errors.venue %></span>
+        <% } else { %>
+          <span class="hint">2 – 120 characters (no duplicate venue + time)</span>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="price">Ticket Price (KZT)</label>
+        <input
+          id="price"
+          name="price"
+          type="number"
+          required
+          min="0"
+          max="1000000"
+          step="0.01"
+          placeholder="e.g. 15000"
+          value="<%= values.price !== undefined ? values.price : '' %>"
+        >
+        <% if (errors.price) { %>
+          <span class="field-error"><%= errors.price %></span>
+        <% } else { %>
+          <span class="hint">0 – 1,000,000 KZT (0 for free entry)</span>
+        <% } %>
+      </div>
+
+      <div class="field">
+        <label for="capacity">Capacity (Seats)</label>
+        <input
+          id="capacity"
+          name="capacity"
+          type="number"
+          required
+          min="1"
+          max="200000"
+          step="1"
+          placeholder="e.g. 500"
+          value="<%= values.capacity !== undefined ? values.capacity : '' %>"
+        >
+        <% if (errors.capacity) { %>
+          <span class="field-error"><%= errors.capacity %></span>
+        <% } else { %>
+          <span class="hint">Whole number between 1 and 200,000</span>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="ticket-divider"></div>
+
+    <div class="ticket-stub">
+      <a href="<%= cancelHref %>" class="btn-secondary">Cancel</a>
+      <button type="submit" class="btn-primary">
+        <%= mode === 'edit' ? 'Save Changes' : 'Create Event' %>
+      </button>
+    </div>
+  </form>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<main class="ticket-card">
+  <div class="ticket-header">
+    <span class="badge badge-error">HTTP <%= status %></span>
+    <h2 class="detail-title"><%= heading %></h2>
+    <p><%= message %></p>
+  </div>
+  <div class="ticket-body">
+    <% if (details && Object.keys(details).length > 0) { %>
+      <div class="error-banner inline-banner" role="alert">
+        <strong>Details:</strong>
+        <ul>
+          <% Object.entries(details).forEach(([field, msg]) => { %>
+            <li><strong><%= field %>:</strong> <%= msg %></li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <div class="action-row">
+      <a href="/events" class="btn-primary">Browse Events</a>
+      <a href="/" class="btn-secondary">Go Home</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
