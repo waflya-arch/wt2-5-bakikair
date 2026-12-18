@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> · StagePass</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="serial-tag">PASS #V05-250648</span>
+        <h1><a href="/" class="brand-link">StagePass Box Office</a></h1>
+      </div>
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="/" class="<%= activeNav === 'home' ? 'active' : '' %>">Home</a>
+        <a href="/events" class="<%= activeNav === 'events' ? 'active' : '' %>">Events</a>
+        <a href="/calculator" class="<%= activeNav === 'calculator' ? 'active' : '' %>">Calculator</a>
+        <a href="/about" class="<%= activeNav === 'about' ? 'active' : '' %>">About</a>
+        <a href="/api/events">API</a>
+      </nav>
+    </header>

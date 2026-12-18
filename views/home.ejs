@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<main>
+  <section class="ticket-card">
+    <div class="ticket-header">
+      <h2>Event Ticketing Platform</h2>
+      <p>
+        Manage upcoming concerts, theater performances, sports matches, conferences,
+        festivals, and comedy shows across Kazakhstan — plus estimate ticket discounts
+        with the built-in fare calculator.
+      </p>
+    </div>
+    <div class="ticket-body">
+      <div class="result-grid">
+        <div class="stat-box highlight">
+          <span class="stat-label">Scheduled Events</span>
+          <span class="stat-value"><%= totalEvents %></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Domain Variant</span>
+          <span class="stat-value">Variant 5</span>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <a href="/events" class="btn-primary">Browse Events</a>
+        <a href="/events/new" class="btn-secondary">Create Event</a>
+        <a href="/calculator" class="btn-secondary">Ticket Calculator</a>
+        <a href="/api/events" class="btn-secondary">Events JSON API</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ticket-card">
+    <div class="ticket-header">
+      <h2>Next Upcoming Events</h2>
+      <p>Earliest scheduled events from the catalog.</p>
+    </div>
+    <div class="ticket-body">
+      <% if (upcomingEvents.length === 0) { %>
+        <p class="empty-state">No events scheduled yet. Create your first event to get started.</p>
+      <% } else { %>
+        <div class="event-list">
+          <% upcomingEvents.forEach((ev) => { %>
+            <article class="event-row">
+              <div class="event-row-main">
+                <span class="badge badge-cat badge-cat-<%= ev.category %>"><%= ev.category %></span>
+                <h3><a href="/events/<%= ev.id %>"><%= ev.title %></a></h3>
+                <p class="event-meta">
+                  <%= ev.city %> · <%= ev.venue %> · <%= formatDate(ev.startsAt) %>
+                </p>
+              </div>
+              <div class="event-row-aside">
+                <span class="price-tag"><%= formatCurrency(ev.price) %></span>
+                <span class="hint">Cap: <%= ev.capacity.toLocaleString('en-US') %></span>
+              </div>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

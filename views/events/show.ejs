@@ -1,0 +1,77 @@
+<%- include('../partials/header') %>
+
+<main>
+  <% if (flash) { %>
+    <div class="flash-banner" role="status"><%= flash %></div>
+  <% } %>
+
+  <article class="ticket-card">
+    <div class="ticket-header">
+      <span class="badge badge-cat badge-cat-<%= event.category %>"><%= event.category %></span>
+      <h2 class="detail-title"><%= event.title %></h2>
+      <p><%= event.venue %> · <%= event.city %></p>
+    </div>
+
+    <div class="ticket-body">
+      <div class="result-grid">
+        <div class="stat-box highlight">
+          <span class="stat-label">Ticket Price</span>
+          <span class="stat-value"><%= formatCurrency(event.price) %></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Venue Capacity</span>
+          <span class="stat-value"><%= event.capacity.toLocaleString('en-US') %></span>
+        </div>
+      </div>
+
+      <dl class="detail-list">
+        <div>
+          <dt>Starts At</dt>
+          <dd><%= formatDate(event.startsAt) %></dd>
+        </div>
+        <div>
+          <dt>City</dt>
+          <dd><%= event.city %></dd>
+        </div>
+        <div>
+          <dt>Venue</dt>
+          <dd><%= event.venue %></dd>
+        </div>
+        <div>
+          <dt>Category</dt>
+          <dd><%= event.category %></dd>
+        </div>
+        <div>
+          <dt>Event ID</dt>
+          <dd class="mono-text"><%= event.id %></dd>
+        </div>
+        <div>
+          <dt>Created / Updated</dt>
+          <dd><%= formatDate(event.createdAt) %> · <%= formatDate(event.updatedAt) %></dd>
+        </div>
+      </dl>
+
+      <div class="ticket-divider"></div>
+
+      <div class="ticket-stub">
+        <div class="stub-group">
+          <a href="/events" class="btn-secondary">← Back to Events</a>
+          <a href="/calculator?basePrice=<%= Math.max(1, event.price) %>&quantity=1&buyerType=regular&daysBefore=30" class="btn-secondary">Estimate Fare</a>
+        </div>
+        <div class="stub-group">
+          <a href="/events/<%= event.id %>/edit" class="btn-primary">Edit Event</a>
+          <form
+            action="/events/<%= event.id %>/delete"
+            method="POST"
+            class="inline-form"
+            data-confirm="Are you sure you want to delete this event?"
+          >
+            <button type="submit" class="btn-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<%- include('../partials/footer') %>
