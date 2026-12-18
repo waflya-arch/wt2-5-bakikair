@@ -1,0 +1,122 @@
+[
+  {
+    "id": "a1b2c3d4-1111-4000-8000-000000000001",
+    "title": "Dimash Qudaibergen — Stranger World Tour",
+    "category": "concert",
+    "startsAt": "2027-05-15T19:00:00.000Z",
+    "city": "Astana",
+    "venue": "Astana Arena",
+    "price": 25000,
+    "capacity": 30000,
+    "createdAt": "2026-12-15T09:00:00.000Z",
+    "updatedAt": "2026-12-15T09:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-2222-4000-8000-000000000002",
+    "title": "Astana Tech & Back-End Summit (Curated by Arguan Bakikair, ID 250648)",
+    "category": "conference",
+    "startsAt": "2027-04-20T09:30:00.000Z",
+    "city": "Astana",
+    "venue": "EXPO Congress Center",
+    "price": 12000,
+    "capacity": 1200,
+    "createdAt": "2026-12-15T09:10:00.000Z",
+    "updatedAt": "2026-12-15T09:10:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-3333-4000-8000-000000000003",
+    "title": "Swan Lake — Evening Gala",
+    "category": "theater",
+    "startsAt": "2027-03-28T18:30:00.000Z",
+    "city": "Astana",
+    "venue": "Astana Opera Grand Hall",
+    "price": 15000,
+    "capacity": 1250,
+    "createdAt": "2026-12-15T09:20:00.000Z",
+    "updatedAt": "2026-12-15T09:20:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-4444-4000-8000-000000000004",
+    "title": "FC Kairat vs FC Astana — Premier League Derby",
+    "category": "sports",
+    "startsAt": "2027-06-05T17:00:00.000Z",
+    "city": "Almaty",
+    "venue": "Almaty Central Stadium",
+    "price": 4500,
+    "capacity": 23800,
+    "createdAt": "2026-12-15T09:30:00.000Z",
+    "updatedAt": "2026-12-15T09:30:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-5555-4000-8000-000000000005",
+    "title": "FourE Eco & Ethno Open-Air Festival",
+    "category": "festival",
+    "startsAt": "2027-08-14T11:00:00.000Z",
+    "city": "Almaty",
+    "venue": "Soldatovo Gorge Meadows",
+    "price": 18000,
+    "capacity": 5000,
+    "createdAt": "2026-12-15T09:40:00.000Z",
+    "updatedAt": "2026-12-15T09:40:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-6666-4000-8000-000000000006",
+    "title": "Almaty Stand-Up Late Night Showcase",
+    "category": "comedy",
+    "startsAt": "2027-03-19T20:00:00.000Z",
+    "city": "Almaty",
+    "venue": "Central Stand-Up Club",
+    "price": 6500,
+    "capacity": 240,
+    "createdAt": "2026-12-15T09:50:00.000Z",
+    "updatedAt": "2026-12-15T09:50:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-7777-4000-8000-000000000007",
+    "title": "Irina Kairatovna — Live Arena Show",
+    "category": "concert",
+    "startsAt": "2027-07-10T19:30:00.000Z",
+    "city": "Almaty",
+    "venue": "Almaty Arena",
+    "price": 16000,
+    "capacity": 12000,
+    "createdAt": "2026-12-15T10:00:00.000Z",
+    "updatedAt": "2026-12-15T10:00:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-8888-4000-8000-000000000008",
+    "title": "Qazaqstan Open Chess Championship Finals",
+    "category": "sports",
+    "startsAt": "2027-05-02T10:00:00.000Z",
+    "city": "Shymkent",
+    "venue": "Turkistan Palace Hall",
+    "price": 0,
+    "capacity": 600,
+    "createdAt": "2026-12-15T10:10:00.000Z",
+    "updatedAt": "2026-12-15T10:10:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-9999-4000-8000-000000000009",
+    "title": "Abai — Modern Dramatic Staging",
+    "category": "theater",
+    "startsAt": "2027-04-08T18:00:00.000Z",
+    "city": "Almaty",
+    "venue": "Auezov Kazakh Drama Theater",
+    "price": 7000,
+    "capacity": 750,
+    "createdAt": "2026-12-15T10:20:00.000Z",
+    "updatedAt": "2026-12-15T10:20:00.000Z"
+  },
+  {
+    "id": "a1b2c3d4-aaaa-4000-8000-000000000010",
+    "title": "Central Asia Indie Music & Art Weekend",
+    "category": "festival",
+    "startsAt": "2027-09-12T14:00:00.000Z",
+    "city": "Astana",
+    "venue": "Botanical Garden Amphitheater",
+    "price": 9500,
+    "capacity": 3500,
+    "createdAt": "2026-12-15T10:30:00.000Z",
+    "updatedAt": "2026-12-15T10:30:00.000Z"
+  }
+]
